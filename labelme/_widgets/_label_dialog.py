@@ -191,6 +191,10 @@ class LabelDialog(QtWidgets.QDialog):
     def label_history(self) -> list[str]:
         return self._label_history[:]
 
+    @property
+    def last_label(self) -> str:
+        return self._last_label
+
     def _make_completer(self, *, completion: str) -> QtWidgets.QCompleter:
         if completion == "startswith":
             completer = QtWidgets.QCompleter(self.label_list.model())

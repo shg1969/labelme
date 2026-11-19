@@ -608,6 +608,7 @@ def test_keep_prev_dialog_toggle_checks_menu_action(
             "toggle_keep_prev_brightness_contrast",
             ("keep_prev_brightness_contrast",),
         ),
+        ("toggle_single_class_mode", ("single_class_mode",)),
         ("fill_drawing", ("canvas", "fill_drawing")),
     ],
 )

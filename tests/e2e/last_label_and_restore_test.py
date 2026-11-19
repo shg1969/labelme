@@ -75,6 +75,38 @@ def test_last_label_memo(
 
 
 @pytest.mark.gui
+def test_single_class_mode_reuses_last_label(
+    *,
+    qtbot: QtBot,
+    main_win: MainWinFactory,
+    data_path: Path,
+    tmp_path: Path,
+    pause: bool,
+) -> None:
+    win = main_win(
+        file_or_dir=data_path / "raw/2011_000003.jpg",
+        config_overrides={"single_class_mode": True, "auto_save": False},
+        output_dir=tmp_path,
+    )
+    show_window_and_wait_for_imagedata(qtbot=qtbot, win=win)
+
+    canvas = win._canvas_widgets.canvas
+    assert win._actions.toggle_single_class_mode.isChecked()
+
+    # The first Shape still asks, which is what seeds the class.
+    _draw_and_commit_polygon(qtbot=qtbot, win=win, label="cat")
+    assert [shape.label for shape in canvas.shapes] == ["cat"]
+
+    # Later Shapes take that label without opening the Label Dialog.
+    _draw_triangle(qtbot=qtbot, win=win)
+    qtbot.keyPress(canvas, Qt.Key.Key_Return)
+    qtbot.waitUntil(lambda: len(canvas.shapes) == 2, timeout=_SHAPE_TIMEOUT_MS)
+    assert [shape.label for shape in canvas.shapes] == ["cat", "cat"]
+
+    close_or_pause(qtbot=qtbot, widget=win, pause=pause)
+
+
+@pytest.mark.gui
 def test_restore_last_shape_via_undo(
     *,
     qtbot: QtBot,

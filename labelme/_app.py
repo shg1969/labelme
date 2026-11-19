@@ -167,6 +167,7 @@ class _Actions(NamedTuple):
     delete_file: QtGui.QAction
     toggle_keep_prev_mode: QtGui.QAction
     toggle_keep_prev_brightness_contrast: QtGui.QAction
+    toggle_single_class_mode: QtGui.QAction
     delete: QtGui.QAction
     edit: QtGui.QAction
     copy: QtGui.QAction
@@ -324,6 +325,7 @@ class MainWindow(QtWidgets.QMainWindow):
             (
                 "keep_prev_brightness_contrast",
             ): self._actions.toggle_keep_prev_brightness_contrast,
+            ("single_class_mode",): self._actions.toggle_single_class_mode,
             ("canvas", "fill_drawing"): self._actions.fill_drawing,
         }
         self._connect_persistent_actions()
@@ -574,6 +576,12 @@ class MainWindow(QtWidgets.QMainWindow):
             text=self.tr("Keep Previous Brightness/Contrast"),
             checkable=True,
             checked=self._config["keep_prev_brightness_contrast"],
+        )
+        single_class_mode = action(
+            text=self.tr("Single Class Mode"),
+            tip=self.tr("Label new shapes with the last used label without asking"),
+            checkable=True,
+            checked=self._config["single_class_mode"],
         )
         delete = action(
             text=self.tr("Delete Shapes"),
@@ -999,6 +1007,7 @@ class MainWindow(QtWidgets.QMainWindow):
             delete_file=delete_file,
             toggle_keep_prev_mode=keep_prev_action,
             toggle_keep_prev_brightness_contrast=toggle_keep_prev_brightness_contrast,
+            toggle_single_class_mode=single_class_mode,
             delete=delete,
             edit=edit,
             copy=copy,
@@ -1130,6 +1139,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 self._actions.reset_layout,
                 separator(),
                 self._actions.fill_drawing,
+                self._actions.toggle_single_class_mode,
                 separator(),
                 self._actions.hide_all,
                 self._actions.show_all,
@@ -2442,9 +2452,22 @@ class MainWindow(QtWidgets.QMainWindow):
         # only prefills the dialog. None discards the new Shapes.
         items = self._docks.unique_label_list.selectedItems()
         text = items[0].data(Qt.ItemDataRole.UserRole) if items else None
-        if self._config["display_label_popup"] or not text:
+        # Single Class Mode reuses the label the last Shape was given instead of
+        # asking again, so a run of Shapes of one class costs no dialog. The
+        # first Shape still asks, which is what seeds the label.
+        single_class_label = (
+            self._label_dialog.last_label if self._config["single_class_mode"] else ""
+        )
+        if single_class_label:
+            entry = LabelDialogEntry(
+                label=single_class_label, flags={}, group_id=None, description=""
+            )
+        elif self._config["display_label_popup"] or not text:
             entry = self._label_dialog.popup(text=query or text)
         else:
+            if self._config["single_class_mode"]:
+                # A Shape started from a Label List selection seeds the mode too.
+                self._label_dialog.remember_label(label=text)
             entry = LabelDialogEntry(
                 label=text, flags={}, group_id=None, description=""
             )

@@ -211,6 +211,20 @@ SETTINGS: Final[tuple[Setting, ...]] = (
         beta=True,
     ),
     Setting(
+        key_path=("single_class_mode",),
+        group="Label behavior",
+        label=cast(str, QT_TRANSLATE_NOOP("SettingsDialog", "Single class mode")),
+        kind="bool",
+        note=cast(
+            str,
+            QT_TRANSLATE_NOOP(
+                "SettingsDialog",
+                "Label new shapes with the last used label without asking. "
+                "The first shape still asks, so the class is chosen once.",
+            ),
+        ),
+    ),
+    Setting(
         key_path=("labels",),
         group="Label sources",
         label=cast(str, QT_TRANSLATE_NOOP("SettingsDialog", "Predefined labels")),
