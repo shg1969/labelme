@@ -181,6 +181,7 @@ class _Actions(NamedTuple):
     remove_point: QtGui.QAction
     create_mode: QtGui.QAction
     edit_mode: QtGui.QAction
+    draw_shape: QtGui.QAction
     create_rectangle_mode: QtGui.QAction
     create_oriented_rectangle_mode: QtGui.QAction
     create_circle_mode: QtGui.QAction
@@ -691,6 +692,17 @@ class MainWindow(QtWidgets.QMainWindow):
             tip=self.tr("Move and edit the selected shapes"),
             checked=True,
         )
+        # Shortcut only: it reopens the tool that was drawing before Edit mode,
+        # so a Rectangle or Point workflow survives the round trip. It joins the
+        # image group so it is dead without an image but stays out of the menus,
+        # where a command without an icon would break the menu conventions.
+        draw_shape = image_action(
+            text=self.tr("Draw Shapes"),
+            slot=self._resume_drawing,
+            shortcut=shortcuts["draw_shape"],
+            tip=self.tr("Draw new shapes with the last used tool"),
+        )
+        self.addAction(draw_shape)
         create_rectangle_mode = mode_action(
             text=self.tr("Rectangle"),
             slot=lambda: self._switch_canvas_mode(edit=False, create_mode="rectangle"),
@@ -1021,6 +1033,7 @@ class MainWindow(QtWidgets.QMainWindow):
             add_point_to_edge=add_point_to_edge,
             create_mode=create_mode,
             edit_mode=edit_mode,
+            draw_shape=draw_shape,
             create_rectangle_mode=create_rectangle_mode,
             create_oriented_rectangle_mode=create_oriented_rectangle_mode,
             create_circle_mode=create_circle_mode,
@@ -1960,6 +1973,13 @@ class MainWindow(QtWidgets.QMainWindow):
         self._actions.merge.setEnabled(
             not drawing
             and can_merge_shapes(self._canvas_widgets.canvas.selected_shapes)
+        )
+
+    def _resume_drawing(self) -> None:
+        # The canvas keeps its create_mode while Edit mode is active, so this
+        # returns to the tool the user left, not to a fixed one.
+        self._switch_canvas_mode(
+            edit=False, create_mode=self._canvas_widgets.canvas.create_mode
         )
 
     def _switch_canvas_mode(self, *, edit: bool, create_mode: str | None) -> None:

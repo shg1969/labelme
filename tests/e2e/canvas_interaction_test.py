@@ -509,6 +509,41 @@ def test_mode_actions_check_only_active_mode(
 
 
 @pytest.mark.gui
+def test_draw_and_edit_shortcuts_switch_modes(
+    *,
+    annotated_win: MainWindow,
+    qtbot: QtBot,
+    pause: bool,
+) -> None:
+    canvas = annotated_win._canvas_widgets.canvas
+    rectangle = dict(annotated_win._actions.draw)["rectangle"]
+    edit_keys = {key.toString() for key in annotated_win._actions.edit_mode.shortcuts()}
+    draw_keys = {
+        key.toString() for key in annotated_win._actions.draw_shape.shortcuts()
+    }
+    assert "E" in edit_keys
+    assert "W" in draw_keys
+
+    rectangle.trigger()
+    assert canvas.mode == _CanvasMode.CREATE
+
+    # Press the keys themselves: the binding lives on QAction shortcuts, so a
+    # trigger() would prove nothing about the letters reaching the actions.
+    canvas.setFocus()
+    qtbot.keyClick(canvas, Qt.Key.Key_E)
+    assert canvas.mode == _CanvasMode.EDIT
+    assert annotated_win._actions.edit_mode.isChecked()
+
+    # W returns to the tool that was drawing before Edit mode, not to Polygon.
+    qtbot.keyClick(canvas, Qt.Key.Key_W)
+    assert canvas.mode == _CanvasMode.CREATE
+    assert canvas.create_mode == "rectangle"
+    assert rectangle.isChecked()
+
+    close_or_pause(qtbot=qtbot, widget=annotated_win, pause=pause)
+
+
+@pytest.mark.gui
 def test_cancel_drawing_with_escape(
     *,
     qtbot: QtBot,
