@@ -84,7 +84,9 @@ from ._widgets import StatusStats
 from ._widgets import ToolBar
 from ._widgets import UniqueLabelQListWidget
 from ._widgets import ZoomWidget
+from ._widgets import adjusted_image
 from ._widgets import format_shape_label
+from ._widgets import is_neutral
 from ._widgets import license_link
 from ._widgets import license_notice
 
@@ -2684,7 +2686,9 @@ class MainWindow(QtWidgets.QMainWindow):
                 brightness, contrast = self._brightness_contrast_values.get(
                     self._prev_image_path, (None, None)
                 )
-            if brightness is None and contrast is None:
+            # A neutral pair renders the image unchanged, so the freshly loaded
+            # pixmap already shows the result.
+            if is_neutral(brightness=brightness, contrast=contrast):
                 return
 
         logger.debug(
@@ -2693,23 +2697,30 @@ class MainWindow(QtWidgets.QMainWindow):
             contrast,
         )
         assert self._annotation is not None
-        dialog = BrightnessContrastDialog(
-            img=_utils.img_data_to_pil(self._annotation.image_data),
-            callback=self._on_brightness_contrast_changed,
-            parent=self,
-        )
-
-        if brightness is not None:
-            dialog.slider_brightness.setValue(brightness)
-        if contrast is not None:
-            dialog.slider_contrast.setValue(contrast)
 
         if is_initial_load:
-            dialog.apply()
+            # No dialog here: a parented dialog outlives this call, and each one
+            # would pin a full-size copy of the image for the window's lifetime.
+            self._on_brightness_contrast_changed(
+                adjusted_image(
+                    _utils.img_data_to_pil(self._annotation.image_data),
+                    brightness=brightness,
+                    contrast=contrast,
+                )
+            )
         else:
-            dialog.exec()
-            brightness = dialog.slider_brightness.value()
-            contrast = dialog.slider_contrast.value()
+            dialog = BrightnessContrastDialog(
+                img=_utils.img_data_to_pil(self._annotation.image_data),
+                callback=self._on_brightness_contrast_changed,
+                parent=self,
+            )
+            dialog.set_values(brightness=brightness, contrast=contrast)
+            try:
+                dialog.exec()
+            finally:
+                brightness = dialog.slider_brightness.value()
+                contrast = dialog.slider_contrast.value()
+                dialog.deleteLater()
 
         self._brightness_contrast_values[self._image_path] = (brightness, contrast)
         logger.debug(

@@ -3,6 +3,8 @@ from ._ai_text_to_annotation_widget import AiTextToAnnotationWidget
 from ._ai_tool_group import AiToolGroup
 from ._annotation_folder_footer import AnnotationFolderFooter
 from ._brightness_contrast_dialog import BrightnessContrastDialog
+from ._brightness_contrast_dialog import adjusted_image
+from ._brightness_contrast_dialog import is_neutral
 from ._canvas import Canvas
 from ._empty_state import EmptyStateWidget
 from ._label_dialog import LabelDialog
@@ -43,7 +45,9 @@ __all__ = [
     "ToolBar",
     "UniqueLabelQListWidget",
     "ZoomWidget",
+    "adjusted_image",
     "format_shape_label",
+    "is_neutral",
     "license_link",
     "license_notice",
 ]
