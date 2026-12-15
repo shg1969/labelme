@@ -19,6 +19,7 @@ from labelme._widgets._label_list_widget import LABEL_COLOR_ROLE
 from labelme._widgets._models_widget import ModelsWidget
 from labelme._widgets._settings_dialog import _ColorSwatchButton
 from labelme._widgets._settings_dialog import _PlainTextEdit
+from labelme._widgets._tool_bar import ToolBar
 from labelme._yaml import safe_load
 
 from ..conftest import close_or_pause
@@ -638,6 +639,32 @@ def test_menu_toggle_persists_and_syncs_settings_dialog(
     assert config_value is expected
     assert persisted_value is expected
     assert editor.isChecked() is expected
+
+    close_or_pause(qtbot=qtbot, widget=win, pause=pause)
+
+
+@pytest.mark.gui
+def test_single_class_mode_toolbar_button_toggles(
+    *, main_win: MainWinFactory, qtbot: QtBot, pause: bool
+) -> None:
+    win = main_win(config_overrides={"single_class_mode": False})
+    action = win._actions.toggle_single_class_mode
+
+    toolbar = win.findChild(ToolBar, "ToolsToolBar")
+    assert toolbar is not None
+    assert action in toolbar.actions()
+    buttons = [
+        button
+        for button in toolbar.findChildren(QtWidgets.QToolButton)
+        if button.defaultAction() is action
+    ]
+    assert len(buttons) == 1
+    assert not action.icon().isNull()
+
+    buttons[0].click()
+
+    assert action.isChecked()
+    assert win._config["single_class_mode"] is True
 
     close_or_pause(qtbot=qtbot, widget=win, pause=pause)
 

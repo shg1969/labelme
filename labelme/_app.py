@@ -583,6 +583,7 @@ class MainWindow(QtWidgets.QMainWindow):
         single_class_mode = action(
             text=self.tr("Single Class Mode"),
             tip=self.tr("Label new shapes with the last used label without asking"),
+            icon="phosphor/tag.svg",
             checkable=True,
             checked=self._config["single_class_mode"],
         )
@@ -1210,6 +1211,7 @@ class MainWindow(QtWidgets.QMainWindow):
                     self._actions.delete,
                     self._actions.undo,
                     self._actions.brightness_contrast,
+                    self._actions.toggle_single_class_mode,
                     separator(),
                     self._actions.zoom_widget_action,
                     separator(),
