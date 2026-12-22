@@ -100,7 +100,9 @@ shortcuts:
   save: Ctrl+S
   save_as: Ctrl+Shift+S
   save_to:
+  add_empty_annotation:
   delete_file: Ctrl+Delete
+  delete_image: Shift+Delete
   open_next: [D, Ctrl+Shift+D]
   open_prev: [A, Ctrl+Shift+A]
   zoom_in: [Ctrl++, Ctrl+=]

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 
@@ -287,5 +288,83 @@ def test_undo_after_delete_file_does_not_restore_shapes(
     win.undo_shape_edit()
     assert canvas.shapes == []
     assert len(win._docks.label_list) == 0
+
+    close_or_pause(qtbot=qtbot, widget=win, pause=pause)
+
+
+@pytest.mark.gui
+def test_add_empty_annotation_marks_image_checked(
+    *,
+    main_win: MainWinFactory,
+    qtbot: QtBot,
+    data_path: Path,
+    tmp_path: Path,
+    pause: bool,
+) -> None:
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    shutil.copyfile(data_path / "raw/2011_000003.jpg", dataset / "a.jpg")
+    win = main_win(
+        file_or_dir=str(dataset), config_overrides={"auto_save": False}
+    )
+    show_window_and_wait_for_imagedata(qtbot=qtbot, win=win)
+    assert win._actions.add_empty_annotation.isEnabled()
+
+    win._actions.add_empty_annotation.trigger()
+
+    label_path = dataset / "a.json"
+    assert label_path.exists()
+    assert read_label_file(filename=str(label_path)).shapes == []
+    item = win._docks.file_list.item(0)
+    assert item is not None
+    assert item.checkState() == Qt.CheckState.Checked
+    assert not win._is_changed
+
+    win.close_file()
+    assert not win._actions.add_empty_annotation.isEnabled()
+
+    close_or_pause(qtbot=qtbot, widget=win, pause=pause)
+
+
+@pytest.mark.gui
+def test_move_image_to_trash_advances_without_confirmation(
+    *,
+    main_win: MainWinFactory,
+    qtbot: QtBot,
+    data_path: Path,
+    tmp_path: Path,
+    pause: bool,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    for name in ("a.jpg", "b.jpg"):
+        shutil.copyfile(data_path / "raw/2011_000003.jpg", dataset / name)
+    win = main_win(file_or_dir=str(dataset), config_overrides={"auto_save": False})
+    show_window_and_wait_for_imagedata(qtbot=qtbot, win=win)
+    win._actions.add_empty_annotation.trigger()
+    first_image = Path(win._image_path or "")
+    trash_dir = tmp_path / "dataset_trash"
+
+    # Rebuilding the list probes every Annotation File on disk; deleting one
+    # image must only touch its own row.
+    def fail_rebuild() -> None:
+        raise AssertionError("delete must not rebuild the whole Image List")
+
+    monkeypatch.setattr(win, "_refresh_file_list", fail_rebuild)
+
+    win._actions.move_image_to_trash.trigger()
+
+    assert (trash_dir / first_image.name).is_file()
+    assert (trash_dir / f"{first_image.stem}.json").is_file()
+    assert not first_image.exists()
+    assert win._image_path is not None
+    assert Path(win._image_path).name == "b.jpg"
+    assert win.image_list == [str(dataset / "b.jpg")]
+
+    win._actions.move_image_to_trash.trigger()
+    assert win.image_list == []
+    assert win._annotation is None
+    assert (trash_dir / "b.jpg").is_file()
 
     close_or_pause(qtbot=qtbot, widget=win, pause=pause)

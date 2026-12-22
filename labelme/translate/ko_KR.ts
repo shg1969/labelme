@@ -533,6 +533,22 @@
         <translation>파일 삭제</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>빈 어노테이션 추가</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>이미지를 휴지통으로 이동</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>삭제</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>편집</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Expected location: {path}</source>
         <translation>이 주석 파일을 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>이미지를 휴지통으로 이동하는 중 오류</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>구성 오류</translation>
     </message>
@@ -1398,6 +1426,14 @@ Expected location: {path}</source>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>도형의 점이 이미지 밖으로 확장되도록 허용합니다. 예: 부분적으로 보이는 객체.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

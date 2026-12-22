@@ -534,6 +534,22 @@
         <translation>ลบไฟล์</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>เพิ่มคำอธิบายประกอบว่างเปล่า</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>ย้ายภาพไปถังขยะ</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>ลบ</translation>
@@ -587,6 +603,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>แก้ไข</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1129,6 +1153,10 @@ Expected location: {path}</source>
         <translation>ลบไฟล์คำอธิบายประกอบนี้อย่างถาวรหรือไม่ การกระทำนี้ไม่สามารถเลิกทำได้</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>เกิดข้อผิดพลาดในการย้ายภาพไปถังขยะ</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>ข้อผิดพลาดการตั้งค่า</translation>
     </message>
@@ -1399,6 +1427,14 @@ Expected location: {path}</source>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>อนุญาตให้จุดของรูปร่างขยายออกไปนอกภาพ เช่น สำหรับวัตถุที่มองเห็นได้บางส่วน</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

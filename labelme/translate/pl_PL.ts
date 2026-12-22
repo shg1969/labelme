@@ -533,6 +533,22 @@
         <translation>Usuń plik</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Dodaj pustą adnotację</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Przenieś obraz do kosza</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Usuń</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Edytuj</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Oczekiwana lokalizacja: {path}</translation>
         <translation>Trwale usunąć ten plik adnotacji? Tej operacji nie można cofnąć.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Błąd przenoszenia obrazu do kosza</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Błąd konfiguracji</translation>
     </message>
@@ -1398,6 +1426,14 @@ Oczekiwana lokalizacja: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Pozwala punktom kształtu wykraczać poza obraz, np. dla częściowo widocznych obiektów.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

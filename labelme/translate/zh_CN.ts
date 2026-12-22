@@ -533,6 +533,22 @@
         <translation>删除文件</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>添加空标注</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>将图片移到回收站</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>删除</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Expected location: {path}</source>
         <translation>永久删除该标注文件？此操作无法撤销。</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>移动图片到回收站失败</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>配置错误</translation>
     </message>
@@ -1398,6 +1426,14 @@ Expected location: {path}</source>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>允许形状的点延伸到图像之外，例如用于部分可见的对象。</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

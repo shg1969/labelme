@@ -581,6 +581,22 @@
         <translation>Видалити поточний файл анотацій</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Додати порожню анотацію</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Перемістити зображення в кошик</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Видалити</translation>
@@ -614,6 +630,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Змінити</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Click to place LineStrip points; hold %s and click to place the last one.</source>
@@ -1036,6 +1060,10 @@ Switch the AI-Find All model to &apos;SAM 3&apos;, or set the output format to &
         <translation>Помилка видалення файлу анотацій</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Помилка переміщення зображення в кошик</translation>
+    </message>
+    <message>
         <source>Download</source>
         <translation>Завантажити</translation>
     </message>
@@ -1398,6 +1426,14 @@ Expected location: {path}</source>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Дозволяє точкам фігур виходити за межі зображення, напр. для частково видимих об&apos;єктів.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

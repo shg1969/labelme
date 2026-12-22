@@ -553,6 +553,22 @@
         <translation>Fájl törlése</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Üres annotáció hozzáadása</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Kép áthelyezése a kukába</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Törlés</translation>
@@ -602,6 +618,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Szerkesztés</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Várt hely: {path}</translation>
         <translation>Véglegesen törli ezt az annotációs fájlt? Ez a művelet nem vonható vissza.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Hiba a kép kukába helyezésekor</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Konfigurációs hiba</translation>
     </message>
@@ -1398,6 +1426,14 @@ Várt hely: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Lehetővé teszi, hogy az alakzatpontok túlnyúljanak a képen, pl. részben látható objektumokhoz.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

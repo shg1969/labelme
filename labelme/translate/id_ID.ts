@@ -485,6 +485,22 @@
         <translation>Hapus Berkas</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Tambahkan anotasi kosong</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Pindahkan gambar ke tempat sampah</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Hapus</translation>
@@ -538,6 +554,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Edit</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1016,6 +1040,10 @@ Ganti model AI-Find All ke &apos;SAM 3&apos;, atau atur format keluaran ke &apos
         <translation>Folder Anotasi: %s</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Gagal memindahkan gambar ke tempat sampah</translation>
+    </message>
+    <message>
         <source>Download</source>
         <translation>Unduh</translation>
     </message>
@@ -1450,6 +1478,14 @@ Lokasi yang diharapkan: {path}</translation>
     <message>
         <source>Fill polygon while drawing</source>
         <translation>Isi poligon saat menggambar</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

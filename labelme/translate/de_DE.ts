@@ -553,6 +553,22 @@
         <translation>Datei löschen</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Leere Annotation hinzufügen</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Bild in den Papierkorb verschieben</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Löschen</translation>
@@ -602,6 +618,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1132,6 +1156,10 @@ Erwarteter Speicherort: {path}</translation>
         <translation>Diese Annotationsdatei endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Fehler beim Verschieben des Bildes in den Papierkorb</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Konfigurationsfehler</translation>
     </message>
@@ -1398,6 +1426,14 @@ Erwarteter Speicherort: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Erlaubt, dass Formpunkte über das Bild hinausragen, z. B. für teilweise sichtbare Objekte.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

@@ -533,6 +533,22 @@
         <translation>Bestand verwijderen</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Lege annotatie toevoegen</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Afbeelding naar prullenbak verplaatsen</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Verwijderen</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Bewerken</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Verwachte locatie: {path}</translation>
         <translation>Dit annotatiebestand permanent verwijderen? Deze actie kan niet ongedaan worden gemaakt.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Fout bij verplaatsen van afbeelding naar prullenbak</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Configuratiefout</translation>
     </message>
@@ -1398,6 +1426,14 @@ Verwachte locatie: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Laat vormpunten buiten de afbeelding vallen, bijv. voor gedeeltelijk zichtbare objecten.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

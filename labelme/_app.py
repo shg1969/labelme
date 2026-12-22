@@ -10,6 +10,7 @@ import operator
 import os
 import platform
 import re
+import shutil
 import subprocess
 import time
 import typing
@@ -166,7 +167,9 @@ class _Actions(NamedTuple):
     change_output_dir: QtGui.QAction
     open: QtGui.QAction
     close: QtGui.QAction
+    add_empty_annotation: QtGui.QAction
     delete_file: QtGui.QAction
+    move_image_to_trash: QtGui.QAction
     toggle_keep_prev_mode: QtGui.QAction
     toggle_keep_prev_brightness_contrast: QtGui.QAction
     toggle_single_class_mode: QtGui.QAction
@@ -568,6 +571,18 @@ class MainWindow(QtWidgets.QMainWindow):
             tip=self.tr("Delete the current annotation file"),
             enabled=False,
         )
+        add_empty_annotation = image_action(
+            text=self.tr("Add Empty Annotation"),
+            slot=self.add_empty_annotation,
+            shortcut=shortcuts["add_empty_annotation"],
+            icon="phosphor/file-dashed.svg",
+        )
+        move_image_to_trash = image_action(
+            text=self.tr("Move Image to Trash"),
+            slot=self.move_image_to_trash,
+            shortcut=shortcuts["delete_image"],
+            icon="phosphor/trash-simple.svg",
+        )
         keep_prev_action = action(
             text=self.tr("Keep Previous Annotation"),
             shortcut=shortcuts["toggle_keep_prev_mode"],
@@ -583,7 +598,7 @@ class MainWindow(QtWidgets.QMainWindow):
         single_class_mode = action(
             text=self.tr("Single Class Mode"),
             tip=self.tr("Label new shapes with the last used label without asking"),
-            icon="phosphor/tag.svg",
+            icon="phosphor/tag-simple.svg",
             checkable=True,
             checked=self._config["single_class_mode"],
         )
@@ -1019,7 +1034,9 @@ class MainWindow(QtWidgets.QMainWindow):
             change_output_dir=change_output_dir,
             open=open_,
             close=close,
+            add_empty_annotation=add_empty_annotation,
             delete_file=delete_file,
+            move_image_to_trash=move_image_to_trash,
             toggle_keep_prev_mode=keep_prev_action,
             toggle_keep_prev_brightness_contrast=toggle_keep_prev_brightness_contrast,
             toggle_single_class_mode=single_class_mode,
@@ -1131,12 +1148,14 @@ class MainWindow(QtWidgets.QMainWindow):
                 separator(),
                 self._actions.save,
                 self._actions.save_as,
+                self._actions.add_empty_annotation,
                 self._actions.save_auto,
                 self._actions.change_output_dir,
                 self._actions.save_with_image_data,
                 separator(),
                 self._actions.close,
                 self._actions.delete_file,
+                self._actions.move_image_to_trash,
                 separator(),
                 open_config,
                 open_models,
@@ -3361,6 +3380,87 @@ class MainWindow(QtWidgets.QMainWindow):
         self.mark_clean()
         self._actions.delete_file.setEnabled(self.has_label_file())
 
+    def add_empty_annotation(self) -> None:
+        if self._image_path is None:
+            return
+        label_path = self.current_label_file_path()
+        self._auto_save_path = label_path
+        self.save_labels(label_path=label_path)
+
+    def move_image_to_trash(self) -> None:
+        if self._image_path is None:
+            return
+        image_path = self._file_list_image_path or self._image_path
+        # Let a queued save land first, so its Annotation File travels with the
+        # image instead of being left behind or overwritten mid-move.
+        self._wait_for_save()
+        label_path = self._own_label_file_path()
+        trash_dir = _trash_dir_for(
+            root_dir=self._file_list_root_prefix or str(Path(image_path).parent)
+        )
+        try:
+            _move_to_trash_unique(source=Path(image_path), trash_dir=trash_dir)
+        except OSError as error:
+            self.show_error_message(
+                title=self.tr("Error Moving Image to Trash"), message=str(error)
+            )
+            return
+        if label_path is not None and Path(label_path).is_file():
+            try:
+                _move_to_trash_unique(source=Path(label_path), trash_dir=trash_dir)
+            except OSError as error:
+                # The image is already gone; an orphaned annotation file only
+                # costs a manual move.
+                logger.warning(f"Failed to move annotation file to trash: {error}")
+        logger.info(f"Image moved to trash: {image_path} -> {trash_dir}")
+
+        self._loaded_image_paths = [
+            path for path in self._loaded_image_paths if path != image_path
+        ]
+        self._hidden_annotated_paths.discard(image_path)
+        self._viewport_states.pop(image_path, None)
+        self._brightness_contrast_values.pop(image_path, None)
+        if self._prev_image_path == image_path:
+            self._prev_image_path = None
+
+        file_list = self._docks.file_list
+        row = next(
+            (
+                index
+                for index in range(file_list.count())
+                if (item := file_list.item(index)) is not None
+                and _file_list_item_path(item) == image_path
+            ),
+            -1,
+        )
+        # Drop only the moved row: rebuilding the whole Image List would probe
+        # every image's Annotation File, which crawls on a network folder.
+        with QtCore.QSignalBlocker(file_list):
+            if row >= 0:
+                file_list.takeItem(row)
+        # Drop the moved image's state first: loading the replacement must not
+        # treat it as an unsaved edit of a file that no longer exists.
+        self.reset_state()
+        self.mark_clean()
+        self._update_annotated_count()
+        if file_list.count() == 0:
+            self._docks.annotation_folder_footer.setVisible(False)
+            self._actions.delete_file.setEnabled(False)
+            self._actions.image.setEnabled(False)
+            self._canvas_widgets.canvas.setEnabled(False)
+            self._canvas_widgets.surface.setCurrentWidget(
+                self._canvas_widgets.empty_state
+            )
+            self._docks.file_list.setFocus()
+            self._sync_navigation_actions()
+            self.setWindowTitle(self._get_window_title(dirty=False))
+            return
+        if row < 0:
+            row = file_list.currentRow()
+        with QtCore.QSignalBlocker(file_list):
+            file_list.setCurrentRow(min(max(row, 0), file_list.count() - 1))
+        self._load_selected_image(file_list.currentItem(), None)
+
     @property
     def _is_settings_editable(self) -> bool:
         return self._config_file is not None and not self._config_overrides
@@ -4144,6 +4244,24 @@ def _format_window_title(
     if dirty:
         title = f"{title}*"
     return title
+
+
+def _trash_dir_for(*, root_dir: str) -> Path:
+    # A sibling of the opened folder, so the dataset folder itself stays
+    # untouched and each opened folder keeps its own trash next to it.
+    root = Path(root_dir)
+    return root.parent / f"{root.name}_trash"
+
+
+def _move_to_trash_unique(*, source: Path, trash_dir: Path) -> Path:
+    trash_dir.mkdir(parents=True, exist_ok=True)
+    target = trash_dir / source.name
+    counter = 1
+    while target.exists():
+        target = trash_dir / f"{source.stem}_{counter}{source.suffix}"
+        counter += 1
+    shutil.move(str(source), str(target))
+    return target
 
 
 def _resolve_label_path(

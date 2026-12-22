@@ -541,6 +541,22 @@
 削除</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>空のアノテーションを追加</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>画像をゴミ箱へ移動</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>削除</translation>
@@ -594,6 +610,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>編集</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1138,6 +1162,10 @@ Expected location: {path}</source>
         <translation>このアノテーションファイルを完全に削除しますか？この操作は元に戻せません。</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>画像をゴミ箱へ移動できません</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>設定エラー</translation>
     </message>
@@ -1408,6 +1436,14 @@ Expected location: {path}</source>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>図形の点が画像の外まで広がることを許可します（例: 部分的にしか見えない物体）。</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

@@ -533,6 +533,22 @@
         <translation>Eliminar archivo</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Añadir anotación vacía</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Mover imagen a la papelera</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Eliminar</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Ubicación esperada: {path}</translation>
         <translation>¿Eliminar permanentemente este archivo de anotaciones? Esta acción no se puede deshacer.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Error al mover la imagen a la papelera</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Error de configuración</translation>
     </message>
@@ -1398,6 +1426,14 @@ Ubicación esperada: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Permite que los puntos de las formas se extiendan más allá de la imagen, p. ej. para objetos parcialmente visibles.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>

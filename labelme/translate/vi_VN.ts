@@ -533,6 +533,22 @@
         <translation>Xóa tệp</translation>
     </message>
     <message>
+        <source>Add Empty Annotation</source>
+        <translation>Thêm chú thích trống</translation>
+    </message>
+    <message>
+        <source>Move Image to Trash</source>
+        <translation>Chuyển ảnh vào thùng rác</translation>
+    </message>
+    <message>
+        <source>Single Class Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Delete</source>
         <comment>toolbar</comment>
         <translation>Xóa</translation>
@@ -586,6 +602,14 @@
         <source>Edit</source>
         <comment>toolbar</comment>
         <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Draw Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draw new shapes with the last used tool</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AI-Segment</source>
@@ -1128,6 +1152,10 @@ Vị trí dự kiến: {path}</translation>
         <translation>Xóa vĩnh viễn tệp chú thích này? Hành động này không thể hoàn tác.</translation>
     </message>
     <message>
+        <source>Error Moving Image to Trash</source>
+        <translation>Lỗi khi chuyển ảnh vào thùng rác</translation>
+    </message>
+    <message>
         <source>Configuration Error</source>
         <translation>Lỗi Cấu hình</translation>
     </message>
@@ -1398,6 +1426,14 @@ Vị trí dự kiến: {path}</translation>
     <message>
         <source>Let shape points extend beyond the image, e.g. for partially visible objects.</source>
         <translation>Cho phép các điểm của hình vượt ra ngoài ảnh, ví dụ cho các đối tượng hiển thị một phần.</translation>
+    </message>
+    <message>
+        <source>Single class mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label new shapes with the last used label without asking. The first shape still asks, so the class is chosen once.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Predefined shape flags</source>
