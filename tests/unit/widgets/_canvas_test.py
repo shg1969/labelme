@@ -700,6 +700,27 @@ def test_should_draw_crosshair_off_image_when_out_of_bounds_allowed(
 
 
 @pytest.mark.gui
+@pytest.mark.parametrize(
+    ("fill", "expected"),
+    [
+        (QtGui.QColor(12, 12, 12), QtGui.QColor(255, 255, 255)),
+        (QtGui.QColor(244, 244, 244), QtGui.QColor(0, 0, 0)),
+    ],
+)
+def test_crosshair_color_contrasts_with_the_image_under_it(
+    *,
+    canvas: Canvas,
+    fill: QtGui.QColor,
+    expected: QtGui.QColor,
+) -> None:
+    pixmap = QtGui.QPixmap(_WIDTH, _HEIGHT)
+    pixmap.fill(fill)
+    canvas.pixmap = pixmap
+
+    assert canvas._crosshair_core_color(QPointF(50, 50)) == expected
+
+
+@pytest.mark.gui
 def test_set_shape_visible_toggles_visibility(*, canvas: Canvas) -> None:
     # Visibility is canvas state keyed by object identity.
     shape = Shape(

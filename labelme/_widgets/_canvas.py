@@ -175,6 +175,12 @@ class _AiJob:
 
 
 _AI_PROGRESS_RADIUS: Final = 12
+# Crosshair contrast: the image is sampled on a small luminance grid so the
+# line can take the tone opposite to what lies under the cursor.
+_CROSSHAIR_LUMA_GRID: Final = 64
+_CROSSHAIR_LUMA_SAMPLES: Final = 16
+_CROSSHAIR_LUMA_THRESHOLD: Final = 128.0
+_CROSSHAIR_HALO_ALPHA: Final = 200
 
 
 _AI_CREATE_MODES: Final[tuple[_CreateMode, ...]] = ("ai_segment", "ai_find_all")
@@ -211,6 +217,8 @@ class Canvas(QtWidgets.QWidget):
 
     pixmap: QtGui.QPixmap
     _pixmap_rgb: tuple[np.ndarray, str] | None
+    _crosshair_luma: np.ndarray | None
+    _crosshair_luma_key: int | None
     _cursor: CursorRole
     shapes: list[Shape]
     context_menu: QtWidgets.QMenu
@@ -327,6 +335,8 @@ class Canvas(QtWidgets.QWidget):
         self._ai_preview_timer.setSingleShot(True)
         self._ai_preview_timer.timeout.connect(self._refresh_ai_segment_preview)
         self._cursor = CursorRole.DEFAULT
+        self._crosshair_luma = None
+        self._crosshair_luma_key = None
         self.reset_state()
 
         # self._line represents:
@@ -2127,7 +2137,6 @@ class Canvas(QtWidgets.QWidget):
         if not self._should_draw_crosshair(cursor=cursor):
             return
         assert cursor is not None
-        painter.setPen(self.palette().color(QtGui.QPalette.ColorRole.WindowText))
         cx = int(cursor.x() * self.scale)
         cy = int(cursor.y() * self.scale)
         if self._allow_out_of_bounds_points:
@@ -2143,8 +2152,76 @@ class Canvas(QtWidgets.QWidget):
             left = top = 0
             right = int(self.pixmap.width() * self.scale) - 1
             bottom = int(self.pixmap.height() * self.scale) - 1
+        # The core takes the tone opposite to the image under the cursor, and
+        # the halo in the other tone keeps the line readable where the
+        # background changes along its length.
+        core = self._crosshair_core_color(cursor)
+        halo = (
+            QtGui.QColor(0, 0, 0, _CROSSHAIR_HALO_ALPHA)
+            if core.lightness() > 127
+            else QtGui.QColor(255, 255, 255, _CROSSHAIR_HALO_ALPHA)
+        )
+        painter.save()
+        # Crisp pixel lines: antialiasing would blur the 1px core into its halo.
+        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing, False)
+        painter.setPen(QtGui.QPen(halo, 3))
         painter.drawLine(left, cy, right, cy)
         painter.drawLine(cx, top, cx, bottom)
+        painter.setPen(QtGui.QPen(core, 1))
+        painter.drawLine(left, cy, right, cy)
+        painter.drawLine(cx, top, cx, bottom)
+        painter.restore()
+
+    def _crosshair_core_color(self, cursor: QPointF, /) -> QtGui.QColor:
+        luma = self._crosshair_luma_grid()
+        if luma is None:
+            return self.palette().color(QtGui.QPalette.ColorRole.WindowText)
+        rows, cols = luma.shape
+        width = max(self.pixmap.width(), 1)
+        height = max(self.pixmap.height(), 1)
+        # Average only what the crosshair actually crosses on screen: the
+        # visible part of the image, sampled along both lines and at the cursor.
+        top_left = self.transform_widget_point_to_image(QPointF(0.0, 0.0))
+        bottom_right = self.transform_widget_point_to_image(
+            QPointF(float(super().width()), float(super().height()))
+        )
+        left = max(min(top_left.x(), bottom_right.x()), 0.0)
+        right = min(max(top_left.x(), bottom_right.x()), float(width - 1))
+        top = max(min(top_left.y(), bottom_right.y()), 0.0)
+        bottom = min(max(top_left.y(), bottom_right.y()), float(height - 1))
+        xs = np.linspace(left, right, _CROSSHAIR_LUMA_SAMPLES)
+        ys = np.linspace(top, bottom, _CROSSHAIR_LUMA_SAMPLES)
+        sample_cols = np.clip((xs / width * cols).astype(int), 0, cols - 1)
+        sample_rows = np.clip((ys / height * rows).astype(int), 0, rows - 1)
+        cursor_col = min(max(int(cursor.x() / width * cols), 0), cols - 1)
+        cursor_row = min(max(int(cursor.y() / height * rows), 0), rows - 1)
+        samples = np.concatenate(
+            (
+                luma[cursor_row, sample_cols],
+                luma[sample_rows, cursor_col],
+                luma[[cursor_row], [cursor_col]],
+            )
+        )
+        if float(samples.mean()) < _CROSSHAIR_LUMA_THRESHOLD:
+            return QtGui.QColor(255, 255, 255)
+        return QtGui.QColor(0, 0, 0)
+
+    def _crosshair_luma_grid(self) -> np.ndarray | None:
+        if self.pixmap.isNull():
+            return None
+        key = self.pixmap.cacheKey()
+        if self._crosshair_luma is None or self._crosshair_luma_key != key:
+            thumbnail = self.pixmap.scaled(
+                QtCore.QSize(_CROSSHAIR_LUMA_GRID, _CROSSHAIR_LUMA_GRID),
+                Qt.AspectRatioMode.IgnoreAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            ).toImage()
+            rgb = _utils.img_qt_to_rgb_arr(thumbnail).astype(np.float32)
+            self._crosshair_luma = (
+                rgb[..., 0] * 0.299 + rgb[..., 1] * 0.587 + rgb[..., 2] * 0.114
+            )
+            self._crosshair_luma_key = key
+        return self._crosshair_luma
 
     def _should_draw_crosshair(self, *, cursor: QPointF | None) -> bool:
         if self.mode != _CanvasMode.CREATE:
